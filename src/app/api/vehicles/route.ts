@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {getVehicleCatalogue} from "@/lib/store";
+export async function GET(){return NextResponse.json({makes:await getVehicleCatalogue()},{headers:{"cache-control":"public, max-age=60, stale-while-revalidate=300"}});}
