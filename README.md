@@ -1,41 +1,38 @@
-# MOTORA Commerce
+# DRIVORA — Fit for every mile
 
-A custom automotive accessories storefront and commerce foundation built with Next.js App Router, TypeScript, PostgreSQL and Prisma.
+DRIVORA is a full-stack automotive accessories storefront and admin-managed commerce platform. It follows the broad capabilities and customer journeys of a specialist vehicle-mat retailer, with an original identity, layout and copy.
 
-## Local development (macOS without Docker)
+## Stack
+- Next.js 16 App Router, React 19 and TypeScript
+- PostgreSQL with Prisma ORM 7 and the PostgreSQL driver adapter
+- Protected admin sessions, server-side CRUD APIs and activity log
+- Responsive storefront, vehicle finder, product catalogue, shopping bag and cash-on-delivery order requests
 
-1. Install Node.js 20.9+ and PostgreSQL (Postgres.app works on macOS).
-2. Start the local PostgreSQL server.
-3. Create a database named `motora` and make sure your macOS PostgreSQL role can access it.
-4. Copy `.env.example` to `.env` and set `DATABASE_URL`, for example:
-   `postgresql://YOUR_MAC_USERNAME@localhost:5432/motora?schema=public`
-5. Install dependencies: `npm install`.
-6. Generate Prisma Client: `npm run db:generate`.
-7. Apply migrations: `npm run db:migrate -- --name init`.
-8. Start: `npm run dev`.
-9. Open `http://localhost:3000` and `http://localhost:3000/admin`.
+## Local setup
+1. Use Node.js 22.18 or newer.
+2. Copy .env.example to .env. Set a unique ADMIN_PASSWORD and ADMIN_SESSION_SECRET.
+3. Start PostgreSQL: docker compose up -d.
+4. Install dependencies: npm install.
+5. Generate the client: npx prisma generate.
+6. Create the database tables: npx prisma migrate dev --name init.
+7. Seed the initial administrator and starter catalogue: npm run db:seed.
+8. Start the app: npm run dev.
+9. Open http://localhost:3000. Admin: /admin/login.
 
-## Current storefront foundation
+The compose password is for local development only. Change it and DATABASE_URL together before exposing the database outside your machine.
 
-- Responsive MOTORA storefront with category mega-navigation.
-- Homepage sections for vehicle discovery, categories, featured products, service promises and brand story.
-- Product collection, category landing, product detail, account, cart and customer information page foundations.
-- Automotive product and category demo catalogue, including floor mats, trunk liners, car covers and cabin accessories.
-- Distinct warm-stone, forest and copper design direction.
+## Admin modules
+Products, product image records, variants, vehicle fitments, categories, brands, vehicle makes/models/years, collections, collection membership, orders, customers, pages and policies, blog posts, FAQs, testimonials, media records, discount codes, product reviews, enquiries, homepage sections, navigation and store settings.
 
-## Important launch limitations
+The database also includes customer addresses, newsletter subscribers and activity logs. Brand settings include store name, tagline, logo URL, primary/accent colours, contact details, social links, announcement and delivery threshold. Header, footer and homepage copy read editable database records.
 
-This is an evolving foundation, not a production-ready commerce system yet. Catalogue products, prices, fitments and dashboard metrics are sample/demo content. Some category/product imagery is illustrative third-party reference imagery and must be replaced with MOTORA-owned or properly licensed supplier photographs before commercial launch. Do not accept real customer orders until the cart/checkout, payment or COD workflow, inventory, shipping, customer accounts, admin authentication/authorization, CRUD APIs, media storage, policy wording, privacy/security controls and operational settings are implemented and tested.
+## Production deployment
+Use a dedicated PostgreSQL database and deploy the app to Vercel or another Node host. Configure DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET, NEXT_PUBLIC_SITE_URL and NEXT_PUBLIC_WHATSAPP_NUMBER. Run npx prisma migrate deploy and npm run db:seed against the production database before opening the store. Never connect this application to a database used by another application.
 
-The admin dashboard is currently a visual prototype and is not yet a live authenticated management system. The customer cart and account routes are also presentation foundations only.
-
-## Architecture
-
-- Next.js: storefront, server routes and admin in one application.
-- PostgreSQL: local Postgres.app for development; separate PostgreSQL service on Coolify for deployment.
-- Prisma: relational catalogue, vehicle fitments, products, orders, customers, CMS, media, reviews and coupons.
-- No Supabase dependency.
-
-## Coolify deployment
-
-Deploy the Next.js application with a separate persistent PostgreSQL service. Configure `DATABASE_URL` and a strong `AUTH_SECRET`. Run `npm run db:deploy` as a release step. Use persistent S3-compatible object storage for product uploads rather than ephemeral application disk.
+## Current launch boundaries
+- Included Unsplash photos are starter editorial images to demonstrate layouts. Replace these with authentic product, vehicle fitment and factory photographs.
+- The media library currently stores hosted asset URLs, filenames and alt text. Actual file upload needs a configured image host/object-storage account such as Cloudinary or S3.
+- Checkout recalculates prices from PostgreSQL and creates COD order requests. Online card payments are not configured.
+- Shipping rates, tax settings, returns and legal policies are starter text. Approve these for the actual business before launch.
+- The generic admin editor manages the listed records. Advanced bulk imports, visual page-builder controls and full multi-image gallery management can be expanded once the final catalogue and assets are available.
+- Add API rate limiting, transactional email, image storage permissions, automated database backups and a production security review before accepting real customer orders.
