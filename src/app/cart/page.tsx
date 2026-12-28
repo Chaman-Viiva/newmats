@@ -1,2 +1,2 @@
-import Link from "next/link";
-export default function Cart(){return <div className="container simple-page"><span className="eyebrow">YOUR MOTORA BAG</span><h1>Your bag is waiting.</h1><p>Products you choose will appear here. The shopping bag and checkout are currently a storefront prototype and are not yet connected to order processing.</p><div className="simple-card"><h3>Start with the right fit.</h3><p>Browse our automotive essentials and check compatibility before ordering.</p><Link href="/shop" className="button-primary">Explore products ↗</Link></div></div>}
+import {CartPageClient} from "@/components/cart-page-client";
+export default function Cart(){return <CartPageClient/>}
