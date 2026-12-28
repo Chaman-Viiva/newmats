@@ -1,3 +1,3 @@
 import Link from "next/link";import {AdminLoginForm} from "@/components/admin-login-form";
 export const metadata={title:"Admin sign in"};
-export default function AdminLoginPage(){return <div className="admin-login-screen"><div className="admin-login-card"><Link href="/" className="brand">DRIVORA<span>.</span><small>COMMERCE CONTROL</small></Link><span className="eyebrow">STAFF ACCESS</span><h1>Welcome back.</h1><p>Sign in to manage products, vehicle fitment, orders and your storefront content.</p><AdminLoginForm/></div></div>;}
+export default function AdminLoginPage(){return <div className="admin-login-screen"><div className="admin-login-card"><Link href="/" className="brand">MOTORA<span>.</span><small>COMMERCE CONTROL</small></Link><span className="eyebrow">STAFF ACCESS</span><h1>Welcome back.</h1><p>Sign in to manage products, vehicle fitment, orders and your storefront content.</p><AdminLoginForm/></div></div>;}
