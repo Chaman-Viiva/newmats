@@ -5,10 +5,33 @@ datasource db {
   provider = "postgresql"
   url = env("DATABASE_URL")
 }
-enum ProductStatus { DRAFT ACTIVE ARCHIVED }
-enum OrderStatus { PENDING CONFIRMED PROCESSING SHIPPED DELIVERED CANCELLED REFUNDED }
-enum PaymentStatus { UNPAID PENDING PAID FAILED REFUNDED }
-enum UserRole { ADMIN MANAGER EDITOR CUSTOMER }
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+enum PaymentStatus {
+  UNPAID
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+enum UserRole {
+  ADMIN
+  MANAGER
+  EDITOR
+  CUSTOMER
+}
 model AdminUser {
   id String @id @default(cuid())
   name String
