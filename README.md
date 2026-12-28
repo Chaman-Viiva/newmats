@@ -1,28 +1,41 @@
 # MOTORA Commerce
 
-A custom automotive accessories commerce platform built with Next.js App Router, TypeScript and PostgreSQL/Prisma. Working brand: **MOTORA** (placeholder).
+A custom automotive accessories storefront and commerce foundation built with Next.js App Router, TypeScript, PostgreSQL and Prisma.
 
-## Local setup
-1. Install Node.js 20.9+ and Docker Desktop.
-2. Copy `.env.example` to `.env` and change the secrets.
-3. Start PostgreSQL: `docker compose up -d`.
-4. Install dependencies: `npm install`.
-5. Generate Prisma client: `npm run db:generate`.
-6. Create schema: `npm run db:migrate -- --name init`.
-7. Start: `npm run dev`.
-8. Open http://localhost:3000 and http://localhost:3000/admin.
+## Local development (macOS without Docker)
+
+1. Install Node.js 20.9+ and PostgreSQL (Postgres.app works on macOS).
+2. Start the local PostgreSQL server.
+3. Create a database named `motora` and make sure your macOS PostgreSQL role can access it.
+4. Copy `.env.example` to `.env` and set `DATABASE_URL`, for example:
+   `postgresql://YOUR_MAC_USERNAME@localhost:5432/motora?schema=public`
+5. Install dependencies: `npm install`.
+6. Generate Prisma Client: `npm run db:generate`.
+7. Apply migrations: `npm run db:migrate -- --name init`.
+8. Start: `npm run dev`.
+9. Open `http://localhost:3000` and `http://localhost:3000/admin`.
+
+## Current storefront foundation
+
+- Responsive MOTORA storefront with category mega-navigation.
+- Homepage sections for vehicle discovery, categories, featured products, service promises and brand story.
+- Product collection, category landing, product detail, account, cart and customer information page foundations.
+- Automotive product and category demo catalogue, including floor mats, trunk liners, car covers and cabin accessories.
+- Distinct warm-stone, forest and copper design direction.
+
+## Important launch limitations
+
+This is an evolving foundation, not a production-ready commerce system yet. Catalogue products, prices, fitments and dashboard metrics are sample/demo content. Some category/product imagery is illustrative third-party reference imagery and must be replaced with MOTORA-owned or properly licensed supplier photographs before commercial launch. Do not accept real customer orders until the cart/checkout, payment or COD workflow, inventory, shipping, customer accounts, admin authentication/authorization, CRUD APIs, media storage, policy wording, privacy/security controls and operational settings are implemented and tested.
+
+The admin dashboard is currently a visual prototype and is not yet a live authenticated management system. The customer cart and account routes are also presentation foundations only.
 
 ## Architecture
+
 - Next.js: storefront, server routes and admin in one application.
-- PostgreSQL: portable local Docker database, later a Coolify PostgreSQL service.
+- PostgreSQL: local Postgres.app for development; separate PostgreSQL service on Coolify for deployment.
 - Prisma: relational catalogue, vehicle fitments, products, orders, customers, CMS, media, reviews and coupons.
 - No Supabase dependency.
 
-## Current status
-This is the first visual foundation and initial relational schema. Catalogue content and dashboard metrics are demonstration data. The admin dashboard is a UI prototype, not yet authenticated or connected to live CRUD operations. Do not use for real orders or customer data until auth, APIs, validation, secure media uploads, checkout and security hardening are complete.
+## Coolify deployment
 
-## Planned modules
-Editable brand/theme/navigation/homepage; product/category/vehicle fitment management; inventory and bulk import/export; orders, COD, shipping and discounts; CMS pages, FAQs, policies, blog, reviews and enquiries; role-based admin, audit logs and analytics.
-
-## Coolify
-Deploy the Next.js app with a separate PostgreSQL service. Configure `DATABASE_URL` and `AUTH_SECRET`. Run `npm run db:deploy` as a release step. Use persistent S3-compatible object storage for uploaded media rather than ephemeral app disk.
+Deploy the Next.js application with a separate persistent PostgreSQL service. Configure `DATABASE_URL` and a strong `AUTH_SECRET`. Run `npm run db:deploy` as a release step. Use persistent S3-compatible object storage for product uploads rather than ephemeral application disk.
