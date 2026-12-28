@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Search, ShoppingBag, UserRound, ChevronDown, Menu } from "lucide-react";
+import {CartCount} from "@/components/cart-count";
 
 const groups = [
   { title: "Floor mats", links: [["9D TPE floor mats","/collections/9d-tpe-floor-mats"],["Latex & PVC custom fit","/collections/latex-pvc-mats"],["Carpet floor mats","/collections/carpet-floor-mats"],["Universal PVC mats","/collections/universal-pvc-mats"],["7D luxury mats","/collections/7d-luxury-mats"],["Cut-to-fit mat rolls","/collections/mat-rolls"]] },
@@ -11,8 +12,8 @@ export default function SiteHeader(){return <>
   <header className="site-header">
     <div className="container header-main">
       <Link href="/" className="brand">MOTORA<span>.</span><small>DRIVE IN COMFORT</small></Link>
-      <div className="header-search"><Search size={16}/><input aria-label="Search products" placeholder="Search mats, accessories, your vehicle…"/><kbd>⌘ K</kbd></div>
-      <div className="header-actions"><Link href="/account" aria-label="Account"><UserRound size={19}/></Link><Link href="/cart" aria-label="Shopping bag"><ShoppingBag size={19}/><small>Bag <b>0</b></small></Link></div>
+      <form className="header-search" action="/search"><Search size={16}/><input name="q" aria-label="Search products" placeholder="Search mats, accessories, your vehicle…"/><button type="submit" aria-label="Search">↵</button></form>
+      <div className="header-actions"><Link href="/account" aria-label="Account"><UserRound size={19}/></Link><Link href="/cart" aria-label="Shopping bag"><ShoppingBag size={19}/><CartCount/></Link></div>
     </div>
     <nav className="category-nav"><div className="container category-nav-inner">
       <Link href="/shop" className="nav-all"><Menu size={15}/> Shop all</Link>
