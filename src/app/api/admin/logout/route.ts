@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {adminCookieName} from "@/lib/auth";
+export async function GET(req:Request){const response=NextResponse.redirect(new URL("/admin/login",req.url));response.cookies.delete(adminCookieName);return response;}
