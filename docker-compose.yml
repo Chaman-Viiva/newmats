@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: motora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: motora
+      POSTGRES_PASSWORD: motora_dev_password
+      POSTGRES_DB: motora
+    ports:
+      - "5432:5432"
+    volumes:
+      - motora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U motora -d motora"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  motora_pgdata:
