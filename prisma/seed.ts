@@ -17,7 +17,7 @@ async function main(){
   freeShippingThreshold:{value:15000,groupName:"shipping"},currency:{value:"PKR",groupName:"storefront"},
   instagram:{value:"",groupName:"social"},facebook:{value:"",groupName:"social"},address:{value:"",groupName:"contact"}
  };
- for(const[key,item]of Object.entries(settings))await prisma.siteSetting.upsert({where:{key},create:{key,value:item.value,groupName:item.groupName},update:{}});
+ for(const[key,item]of Object.entries(settings))await prisma.siteSetting.upsert({where:{key},create:{key,value:item.value,groupName:item.groupName},update:{value:item.value,groupName:item.groupName}});
  for(let i=0;i<categories.length;i++){const c=categories[i];await prisma.category.upsert({where:{slug:c.slug},create:{name:c.name,slug:c.slug,description:c.description,image:c.image,position:i,active:true},update:{name:c.name,description:c.description,image:c.image,position:i}});}
  const vehicleData=[
   ["Toyota",["Corolla","Yaris","Fortuner","Hilux Revo","Prado","Aqua","Vitz","Raize","Corolla Cross"]],
