@@ -1,0 +1,15 @@
+export const makes=["Toyota","Honda","Suzuki","Kia","Hyundai","MG","Changan","Haval","DFSK","Proton"];
+export const categories=[
+{name:"9D TPE Floor Mats",count:"Vehicle-specific fit",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",href:"/shop?category=9d"},
+{name:"Carpet Floor Mats",count:"Soft-touch luxury",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",href:"/shop?category=carpet"},
+{name:"Trunk & Boot Liners",count:"Made for every journey",image:"https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=85",href:"/shop?category=trunk"},
+{name:"Car Covers",count:"Protection, all seasons",image:"https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=85",href:"/shop?category=covers"}];
+export const products=[
+{id:"p1",name:"Contour Pro 9D TPE Floor Mats",slug:"contour-pro-9d-tpe-floor-mats",category:"9D TPE MATS",price:18900,oldPrice:21900,tag:"BEST SELLER",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",fit:"Honda Civic • 2022–2026"},
+{id:"p2",name:"Executive Diamond Carpet Mats",slug:"executive-diamond-carpet-mats",category:"CARPET MATS",price:12500,oldPrice:14500,tag:"POPULAR",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85",fit:"Toyota Corolla • 2018–2024"},
+{id:"p3",name:"All-Weather 3D Trunk Liner",slug:"all-weather-3d-trunk-liner",category:"TRUNK MATS",price:8900,oldPrice:9900,tag:"NEW",image:"https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1000&q=85",fit:"Kia Sportage • 2022–2025"},
+{id:"p4",name:"Premium Waterproof Car Cover",slug:"premium-waterproof-car-cover",category:"CAR COVERS",price:11500,oldPrice:13900,tag:"LIMITED",image:"https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1000&q=85",fit:"Universal • Sedan"},
+{id:"p5",name:"Urban Hexa PVC Floor Mat",slug:"urban-hexa-pvc-floor-mat",category:"PVC MATS",price:7200,oldPrice:8200,tag:"VALUE PICK",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85",fit:"Suzuki Swift • 2022–2025"},
+{id:"p6",name:"Signature 5D Leather Floor Mats",slug:"signature-5d-leather-floor-mats",category:"LEATHER MATS",price:16400,oldPrice:18400,tag:"PREMIUM",image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85",fit:"Hyundai Tucson • 2021–2025"},
+{id:"p7",name:"CargoGuard Heavy Duty Liner",slug:"cargoguard-heavy-duty-liner",category:"TRUNK MATS",price:9400,oldPrice:10900,tag:"DURABLE",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85",fit:"Toyota Fortuner • 2017–2025"},
+{id:"p8",name:"Executive Suede Dashboard Cover",slug:"executive-suede-dashboard-cover",category:"ACCESSORIES",price:4800,oldPrice:5600,tag:"ESSENTIAL",image:"https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1000&q=85",fit:"Honda City • 2021–2025"}];
